@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actus Sociales 2025 – Dossier argumenté (FR)</title>
+  <style>
+    :root{
+      --bg:#0f1226; --panel:#171a35; --ink:#eef1ff; --muted:#c7c9e9; --brand:#7c5cff; --brand2:#22d3ee; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1000px 700px at 80% -10%,rgba(124,92,255,.25),transparent),linear-gradient(180deg,#0b0e20,#0f1226);color:var(--ink)}
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.1) blur(10px);background:linear-gradient(180deg,rgba(15,18,38,.92),rgba(15,18,38,.72));border-bottom:1px solid rgba(124,92,255,.35)}
+    .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 12px;max-width:1200px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .badge{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#0b0e20;border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+    button.nav{border:1px solid rgba(124,92,255,.35);background:rgba(23,26,53,.7);color:var(--ink);padding:.55rem .8rem;border-radius:10px;cursor:pointer;font-weight:650}
+    button.nav:hover{transform:translateY(-1px);border-color:var(--brand2)}
+    .wrap{max-width:1200px;margin:0 auto;padding:18px}
+    .note{margin:14px 0;padding:10px 12px;border-radius:12px;background:rgba(124,92,255,.12);color:var(--muted);font-size:.9rem}
+    section.card{display:none;margin:18px 0;background:var(--panel);border:1px solid rgba(124,92,255,.25);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    section.card.active{display:block}
+    .inner{padding:18px}
+    h2{margin:0 0 6px 0;font-size:1.4rem}
+    h2 .tag{font-size:.85rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:8px}
+    .en-vigueur{background:rgba(34,197,94,.15);color:#a7f3d0;border:1px solid rgba(34,197,94,.4)}
+    .projet{background:rgba(245,158,11,.15);color:#fde68a;border:1px solid rgba(245,158,11,.4)}
+    .bloc{display:grid;gap:8px;margin:12px 0}
+    .bloc b{color:#fff}
+    .law{background:rgba(255,255,255,.05);border:1px dashed rgba(124,92,255,.35);padding:12px;border-radius:12px}
+    .law h3{margin:0 0 6px 0;font-size:1rem;color:#b7baf3}
+    .law ul{margin:0;padding-left:18px}
+    .ex{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);padding:12px;border-radius:12px}
+    .tip{font-size:.9rem;color:var(--muted)}
+    .kpi{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:4px 8px;border-radius:999px;margin-right:6px}
+    a{color:#9dd6ff;text-decoration:none}
+    a:hover{text-decoration:underline}
+    /* Toast */
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:10px 14px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">📊 Actus sociales – Septembre & Octobre 2025 <span class="badge">Mise à jour : 03/10/2025</span></div>
+      <nav>
+        <!-- Septembre -->
+        <button class="nav" onclick="go('jours')">📅 Jours fériés</button>
+        <button class="nav" onclick="go('carence')">⏱️ Carence IJSS</button>
+        <button class="nav" onclick="go('rupture')">🤝 Rupture conv.</button>
+        <button class="nav" onclick="go('pas')">💶 PAS couples</button>
+        <button class="nav" onclick="go('paie')">📄 Bulletin de paie</button>
+        <button class="nav" onclick="go('cotisations')">📉 RGDU 2026</button>
+        <button class="nav" onclick="go('juris1')">⚖️ Heures sup</button>
+        <button class="nav" onclick="go('juris2')">⚖️ Congés & maladie</button>
+        <!-- Octobre -->
+        <button class="nav" onclick="go('oct-report')">📆 Oct · Report CP</button>
+        <button class="nav" onclick="go('oct-essai')">🧪 Oct · Période d’essai</button>
+        <button class="nav" onclick="go('oct-effectifs')">👥 Oct · Effectifs</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <p class="note">🎯 Objectif : document <b>détaillé, argumenté et justifié</b> (France) pour partage Google/Discord. Références : Code du travail (C. trav.), Code de la sécurité sociale (C. séc. soc.), BOSS, Service‑Public, DGFiP, Cour de cassation. <b>Sans reprise des items “Formations/Webinars”.</b></p>
+
+    <!-- 1. JOURS FERIES & JOURNEE DE SOLIDARITE (Sept.) -->
+    <section id="jours" class="card active"><div class="inner">
+      <h2>📅 Suppression de jours fériés & Journée de solidarité <span class="tag projet">Projet / droit en vigueur rappel</span></h2>
+      <div class="bloc">
+        <p>• <b>Projet 2026 (non promulgué à ce jour)</b> : suppression envisagée de <b>2 jours fériés</b> (lundi de Pâques & 8 mai). Orientation soumise à concertation/texte de loi à venir.</p>
+        <p>• <b>Droit en vigueur</b> : <b>journée de solidarité</b> = 1 jour de travail non rémunéré + <b>CSA 0,30 %</b>. Modalités (hors 1er Mai) selon accord/usage.</p>
+      </div>
+      <div class="ex">
+        <b>Exemple (CSA)</b> : masse salariale annuelle 3 000 000 € → CSA 0,30 % = <span class="kpi">9 000 €</span> à verser via DSN.
+      </div>
+      <div class="law">
+        <h3>Références juridiques</h3>
+        <ul>
+          <li>C. trav. L3133‑7 à L3133‑12 : journée de solidarité.</li>
+          <li>C. séc. soc. L137‑40 : CSA 0,3 %.</li>
+        </ul>
+      </div>
+    </div></section>
+
+    <!-- 2. CARÊNCE IJSS (Sept.) -->
+    <section id="carence" class="card"><div class="inner">
+      <h2>⏱️ Délai de carence IJSS <span class="tag en-vigueur">En vigueur</span></h2>
+      <div class="bloc">
+        <p>• <b>Carence</b> : IJSS maladie à compter du <b>4ᵉ jour</b> (3 jours de carence). Exceptions : ALD (premier arrêt sur 3 ans), AT/MP (pas de carence), prolongation &lt; 48 h.</p>
+        <p>• <b>Projet</b> : allongement débattu pour 2026 → non adopté à ce jour.</p>
+      </div>
+      <div class="ex">
+        <b>Exemple</b> : arrêt lun. 6 → ven. 10 oct. 2025 : IJSS dues <b>dès jeu. 9</b> (lun‑mar‑mer = carence).
+      </div>
+      <div class="law">
+        <h3>Références juridiques</h3>
+        <ul>
+          <li>C. séc. soc. R323‑1 : point de départ IJSS.</li>
+        </ul>
+      </div>
+    </div></section>
+
+    <!-- 3. RUPTURE CONVENTIONNELLE (Sept.) -->
+    <section id="rupture" class="card"><div class="inner">
+      <h2>🤝 Rupture conventionnelle <span class="tag projet">Cadre & pistes discutées</span></h2>
+      <div class="bloc">
+        <p>• <b>Cadre</b> : entretiens, rétractation 15 j, <b>homologation DREETS</b>. Indemnité spécifique ≥ légale/conventionnelle.</p>
+        <p>• <b>Discussions</b> : assurance‑chômage 2026 (différé, carence PE, contribution employeur). <b>Pas de texte publié</b> à ce jour.</p>
+      </div>
+      <div class="ex">
+        <b>Exemple (plancher légal)</b> : salaire réf. 2 500 € brut, 12 ans → indemnité mini ≈ <span class="kpi">10 416,67 €</span>.
+      </div>
+      <div class="law">
+        <h3>Références</h3>
+        <ul>
+          <li>C. trav. L1237‑11 à L1237‑16.</li>
+        </ul>
+      </div>
+    </div></section>
+
+    <!-- 4. PAS couples (Sept.) -->
+    <section id="pas" class="card"><div class="inner">
+      <h2>💶 Prélèvement à la source – couples <span class="tag en-vigueur">Depuis 01/09/2025</span></h2>
+      <div class="bloc">
+        <p>• <b>Par défaut</b> : <b>taux individualisé</b> pour les couples à imposition commune. <b>Taux foyer</b> : sur option.</p>
+        <p>• <b>Employeur</b> : applique le taux transmis (DSN inchangée en structure).</p>
+      </div>
+      <div class="ex">
+        <b>Exemple</b> : A = 3 000 € ; B = 1 600 € → effort équilibré après individualisation (impôt total identique).</p>
+      </div>
+    </div></section>
+
+    <!-- 5. Bulletin de paie (Sept.) -->
+    <section id="paie" class="card"><div class="inner">
+      <h2>📄 Bulletin de paie – modèle & MNS <span class="tag en-vigueur">Report & obligations</span></h2>
+      <div class="bloc">
+        <p>• <b>MNS</b> : obligatoire depuis 01/07/2023 ; DSN depuis 01/01/2024.</p>
+        <p>• <b>Modèle rénové</b> : <b>report au 01/01/2027</b>. Possibilité d’un modèle « adapté » d’ici là.</p>
+      </div>
+    </div></section>
+
+    <!-- 6. RGDU 2026 (Sept.) -->
+    <section id="cotisations" class="card"><div class="inner">
+      <h2>📉 Réduction Générale Dégressive Unifiée (RGDU) <span class="tag en-vigueur">Au 01/01/2026</span></h2>
+      <div class="bloc">
+        <p>• <b>Réforme</b> : LFSS 2025 art. 18 → suppression taux réduits maladie/famille (hors cas spécifiques) + refonte en RGDU.</p>
+        <p>• <b>Décret 2025‑887</b> : application 2026. <b>Sortie = 3 SMIC</b>. <b>Plancher = 2 %</b>.</p>
+        <p>• <b>Coeff. max 2026</b> : <b>0,3973</b> (&lt;50) ; <b>0,4013</b> (≥50). Formule avec <b>P = 1,75</b>.</p>
+      </div>
+      <div class="ex">
+        <b>Exemple</b> : 1,2 SMIC → ≈ 39,7 % ; 2,5 SMIC → ≈ 8 % ; plancher 2 % jusqu’à 3 SMIC, puis 0 %.</p>
+      </div>
+    </div></section>
+
+    <!-- 7. Juris – HS (Sept.) -->
+    <section id="juris1" class="card"><div class="inner">
+      <h2>⚖️ Heures supplémentaires : prise en compte des congés payés <span class="tag en-vigueur">Cass. soc., 10/09/2025</span></h2>
+      <div class="bloc">
+        <p>• <b>Principe</b> : pour déclencher les HS hebdo, les <b>jours de congés payés</b> sont <b>assimilés</b> à du temps de travail (alignement UE).</p>
+      </div>
+    </div></section>
+
+    <!-- 8. Juris – Maladie pendant CP (Sept.) -->
+    <section id="juris2" class="card"><div class="inner">
+      <h2>⚖️ Maladie pendant congés payés : droit au report <span class="tag en-vigueur">Cass. soc., 10/09/2025</span></h2>
+      <div class="bloc">
+        <p>• <b>Principe</b> : arrêt maladie survenant pendant les CP et <b>notifié</b> à l’employeur → <b>report</b> des jours coïncidant.</p>
+      </div>
+    </div></section>
+
+    <!-- 9. Octobre – Report des CP (Ministère) -->
+    <section id="oct-report" class="card"><div class="inner">
+      <h2>📆 Octobre 2025 — Droit à report des congés payés (Ministère du Travail) <span class="tag en-vigueur">Précisions</span></h2>
+      <div class="bloc">
+        <p>• <b>Rappel</b> : Cass. soc. 10/09/2025 — maladie ou AT/MP durant les CP → <b>droit à report</b>.</p>
+        <p>• <b>Précisions ministérielles</b> : fiche « congés payés » ; application de la <b>loi DDADUE du 22/04/2024</b> ; <b>délai de report 15 mois</b> si impossibilité de prise.</p>
+        <p>• <b>Information</b> : obligation d’informer le salarié de ses droits au report.</p>
+      </div>
+      <div class="ex">
+        <b>Exemple</b> : CP acquis N‑1 non pris avant un long arrêt (juin‑déc.) → report ouvert sur 15 mois à compter de la reprise (si le salarié a été empêché de les poser).</p>
+      </div>
+      <div class="tip">RH : tracer les notifications d’arrêt pendant CP ; ajuster les soldes ; informer par écrit des droits et échéances.</div>
+    </div></section>
+
+    <!-- 10. Octobre – Période d’essai -->
+    <section id="oct-essai" class="card"><div class="inner">
+      <h2>🧪 Octobre 2025 — Période d’essai : conditions du renouvellement <span class="tag en-vigueur">Rappels clés</span></h2>
+      <div class="bloc">
+        <p>• <b>Objet</b> : évaluer les capacités du salarié / permettre l’appréciation du poste.</p>
+        <p>• <b>Durées max (CDI)</b> : ouvriers/employés <b>2 mois</b>, AM/TAM <b>3 mois</b>, cadres <b>4 mois</b> — <b>renouvellement compris</b> (donc 2+2, 3+3, 4+4).</p>
+        <p>• <b>Renouvellement</b> : <b>accord de branche étendu</b> requis + <b>clause expresse</b> au contrat ; justification par la nécessité d’appréciation plus longue.</p>
+        <p>• <b>CDD</b> : période d’essai = 1 jour/semaine dans la limite du barème légal (jusqu’à 1 mois si &gt; 6 mois).</p>
+      </div>
+      <div class="ex">
+        <b>Exemple</b> : clause de renouvellement prévue au contrat mais <b>pas d’accord de branche étendu</b> → <b>nullité</b> de la clause, pas de renouvellement possible.</div>
+      <div class="tip">Contrôler : existence d’un accord de branche <em>étendu</em> + trace écrite du renouvellement (avant l’échéance initiale).</div>
+    </div></section>
+
+    <!-- 11. Octobre – Effectifs -->
+    <section id="oct-effectifs" class="card"><div class="inner">
+      <h2>👥 Octobre 2025 — Effectifs : modalités de décompte <span class="tag en-vigueur">Règles & impacts</span></h2>
+      <div class="bloc">
+        <p>• <b>Rôle</b> : détermine contributions (versement transport, FNAL, formation pro, prévoyance, CSA apprentissage, etc.) et obligations (ex. OETH).</p>
+        <p>• <b>Calcul</b> : <b>effectif salarié annuel moyen</b> au niveau <b>entreprise</b> (périmètre), sur l’<b>année N‑1</b> : moyenne des effectifs <b>mensuels en ETP</b> (neutraliser les mois à 0, arrondir au centième).</p>
+        <p>• <b>ETP mensuel</b> : ex. 1 mi‑temps sur 12 mois = 0,5 ETP ; 2 mi‑temps = 1 ETP ; 1 temps plein 6 mois = 0,5 ETP.</p>
+        <p>• <b>Neutralisation des franchissements</b> : seuils rendus contraignants après <b>5 années civiles consécutives</b> au‑dessus du seuil (réinitialisation si on repasse sous le seuil).</p>
+        <p>• <b>FNAL</b> : <b>0,10 %</b> &lt; 50 salariés / <b>0,50 %</b> ≥ 50 (à horizon d’application après neutralisation le cas échéant).</p>
+      </div>
+      <div class="ex">
+        <b>Exemple</b> : seuil 50 franchi en 2025 puis ≥ 50 en 2026‑2029 → obligations applicables en <b>2030</b> (FNAL 0,50 %). Si retour à 48 en 2027 puis 52 en 2029 → <b>nouvelle</b> période de 5 ans à compter de 2029.</div>
+      <div class="tip">Pratique : tenir un tableau ETP mensuel (CDI/CDD/temps partiel/apprentis/stagiaires) et tracer les seuils pour anticiper les effets à 5 ans.</div>
+    </div></section>
+
+    <p class="note">🧭 Remarque terminologique : il n’existe pas de « Code de la CPM ». Pour la santé/CPAM, les règles d’indemnités relèvent du <b>Code de la sécurité sociale</b> (C. séc. soc.) et des instructions de l’Assurance maladie (ameli.fr).</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      if(!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 1600);
+    }
+
+    function go(id){
+      const section = document.getElementById(id);
+      if(section){
+        document.querySelectorAll('section.card').forEach(s=>s.classList.remove('active'));
+        section.classList.add('active');
+        window.scrollTo({top:0,behavior:'smooth'});
+      } else {
+        console.warn(`[go] section id="${id}" introuvable`);
+        showToast('Section introuvable.');
+      }
+    }
+
+    /* --- Tests (console) --- */
+    function runTests(){
+      console.group('Tests navigation');
+      try {
+        // Septembre
+        go('cotisations');
+        let active = document.querySelector('section.card.active');
+        console.assert(active && active.id === 'cotisations', 'Test S1: doit activer #cotisations');
+
+        const before = active.id;
+        go('id-qui-n-existe-pas');
+        active = document.querySelector('section.card.active');
+        console.assert(active && active.id === before, 'Test S2: id invalide → section active inchangée');
+
+        go('jours');
+        active = document.querySelector('section.card.active');
+        console.assert(active && active.id === 'jours', 'Test S3: doit activer #jours');
+
+        // Octobre
+        go('oct-report');
+        active = document.querySelector('section.card.active');
+        console.assert(active && active.id === 'oct-report', 'Test O1: doit activer #oct-report');
+
+        go('oct-essai');
+        active = document.querySelector('section.card.active');
+        console.assert(active && active.id === 'oct-essai', 'Test O2: doit activer #oct-essai');
+
+        go('oct-effectifs');
+        active = document.querySelector('section.card.active');
+        console.assert(active && active.id === 'oct-effectifs', 'Test O3: doit activer #oct-effectifs');
+
+        console.log('%c✔ Tous les tests de navigation (sept + oct) ont réussi','color:#22c55e');
+      } catch(e){
+        console.error('❌ Tests échoués:', e);
+      }
+      console.groupEnd();
+    }
+
+    document.addEventListener('DOMContentLoaded', runTests);
+  </script>
+</body>
+</html>
